@@ -2,7 +2,7 @@ name: US Stock Swing Scanner
 
 on:
   schedule:
-    - cron: "0,30 15-20 * * 1-5"
+    - cron: "30 14 * * 1-5"   # วันละ 1 ครั้ง (จันทร์-ศุกร์) เวลา 21:30 น. ไทย (ช่วง EST)
   workflow_dispatch:
 
 jobs:
