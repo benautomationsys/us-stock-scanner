@@ -111,6 +111,13 @@ def analyze_stock(symbol: str):
         print(f"[{symbol}] ยังไม่เข้าเงื่อนไข")
 
 
+def send_heartbeat():
+    send_telegram("<b>บอทเริ่มทำงานแล้ววันนี้</b> — กำลังสแกนหุ้นสหรัฐฯ 10 ตัว")
+
 if __name__ == "__main__":
+    send_heartbeat()
     for sym in WATCHLIST:
         analyze_stock(sym)
+        
+
+
