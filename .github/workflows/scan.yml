@@ -1,0 +1,17 @@
+name: US Stock Swing Scanner
+
+on:
+  schedule:
+    - cron: "0,30 15-20 * * 1-5"
+  workflow_dispatch:
+
+jobs:
+  run-scanner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install yfinance pandas requests
+      - run: python us_swing_scanner.py
